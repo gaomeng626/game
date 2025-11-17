@@ -1,0 +1,150 @@
+@font-face {
+  font-family: "PressStart";
+  src: local("Press Start 2P"),
+    url("https://fonts.gstatic.com/s/pressstart2p/v15/e3t4euO8T-267oIAQAu6jDQyK3nVivY.woff2")
+      format("woff2");
+}
+
+:root {
+  font-family: "PressStart", "Courier New", system-ui;
+  background: #050608;
+  color: #f5f5f5;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main.game-shell {
+  display: grid;
+  grid-template-columns: 720px 320px;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.game-panel {
+  background: #1b1f2a;
+  border: 4px solid #5fe0c6;
+  border-radius: 12px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+canvas#game {
+  width: 100%;
+  image-rendering: pixelated;
+  border: 4px solid #283c86;
+  background: #0a0e16;
+  border-radius: 10px;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.hud h2,
+.lore-panel h1 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.stat-block,
+.quest-block,
+.controls,
+.lore-panel {
+  background: rgba(4, 8, 16, 0.8);
+  border: 3px solid #303f9f;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.controls p,
+.stat-block p {
+  margin: 0.3rem 0;
+}
+
+.quest-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.quest-block li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.quest-block .icon {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffe066;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffe066;
+  font-size: 0.6rem;
+}
+
+.lore-panel {
+  border-color: #5fe0c6;
+  max-width: 320px;
+}
+
+.battle {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(2px);
+}
+
+.battle-content {
+  background: #111528;
+  border: 4px solid #ff6ba8;
+  border-radius: 12px;
+  padding: 1rem;
+  max-width: 420px;
+  text-align: center;
+}
+
+.battle-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.battle-actions button {
+  font-family: inherit;
+  border: 2px solid #fff;
+  background: #25314b;
+  color: #fff;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  main.game-shell {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 720px;
+  }
+}

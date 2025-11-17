@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>像素风JRPG - 光之符印</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-panel">
+        <canvas id="game" width="640" height="384" aria-label="冒险画面"></canvas>
+        <div class="hud">
+          <div class="stat-block">
+            <h2>冒险者</h2>
+            <p id="hero-stats"></p>
+            <p id="status-text">准备探索秘境…</p>
+          </div>
+          <div class="quest-block">
+            <h2>任务</h2>
+            <ul id="quest-log"></ul>
+          </div>
+          <div class="controls">
+            <h2>操作</h2>
+            <p>方向键/WASD 移动 · 空格与符号互动</p>
+          </div>
+        </div>
+      </section>
+      <section class="lore-panel">
+        <h1>光之符印 Demo</h1>
+        <p>
+          这是一段使用HTML5 Canvas编写的像素风JRPG原型。地图、角色和动画均
+          由色块与符号组成，用以替代正式美术资源。
+        </p>
+        <p>
+          探索森林，接触 <strong>☆ 晶体</strong> 以唤醒古老符印，并击败守护者。
+        </p>
+      </section>
+    </main>
+
+    <section class="battle" id="battle" aria-live="polite" hidden>
+      <div class="battle-content">
+        <h2 id="battle-title">遭遇敌人</h2>
+        <p id="battle-log"></p>
+        <div class="battle-actions">
+          <button data-action="attack">攻击</button>
+          <button data-action="heal">治疗</button>
+          <button data-action="flee">撤退</button>
+        </div>
+      </div>
+    </section>
+
+    <template id="quest-item">
+      <li>
+        <span class="icon"></span>
+        <p></p>
+      </li>
+    </template>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
